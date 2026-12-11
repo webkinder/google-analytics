@@ -52,7 +52,9 @@ jobs:
       run: composer install -o --no-progress
 
     - name: Install system dependencies
-      run: sudo apt-get update && sudo apt-get install -y subversion
+      run: |
+        sudo apt-get update || echo "apt-get update failed, continuing with cached package lists"
+        sudo apt-get install -y subversion
 
     - name: PHPUnit
       run: |
